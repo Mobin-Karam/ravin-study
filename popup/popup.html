@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ravin Study Companion</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="mark" aria-hidden="true">R+</div>
+      <div class="brand-copy">
+        <h1 data-i18n="app.name">همراه مطالعه راوین</h1>
+        <p data-i18n="app.tagline">محیط مطالعه متمرکز و محلی برای یادگیری</p>
+      </div>
+      <span id="save-indicator" class="save-indicator" aria-live="polite"></span>
+    </header>
+
+    <nav class="tabs" aria-label="Settings sections">
+      <button type="button" class="tab active" data-tab="general" data-i18n="popup.tab.general">عمومی</button>
+      <button type="button" class="tab" data-tab="notes" data-i18n="popup.tab.notes">یادداشت‌ها</button>
+      <button type="button" class="tab" data-tab="player" data-i18n="popup.tab.player">ویدیو</button>
+      <button type="button" class="tab" data-tab="language" data-i18n="popup.tab.language">زبان</button>
+      <button type="button" class="tab" data-tab="data" data-i18n="popup.tab.data">داده‌ها</button>
+    </nav>
+
+    <section class="tab-panel active" data-panel="general">
+      <div class="card settings-list">
+        <label class="setting-row"><span data-i18n="settings.enabled">فعال بودن افزونه</span><input type="checkbox" data-setting="enabled"></label>
+        <label class="setting-row"><span data-i18n="settings.redesign">چیدمان مدرن یادگیری</span><input type="checkbox" data-setting="redesign"></label>
+        <label class="setting-row"><span data-i18n="settings.dashboardMode">داشبورد تمام‌صفحه یادگیرنده</span><input type="checkbox" data-setting="dashboardMode"></label>
+        <label class="setting-row"><span data-i18n="settings.courseHubMode">صفحه دوره تمام‌صفحه</span><input type="checkbox" data-setting="courseHubMode"></label>
+        <label class="setting-row"><span data-i18n="settings.courseOverview">داشبورد خلاصه دوره در نمای عادی</span><input type="checkbox" data-setting="courseOverview"></label>
+        <label class="setting-row"><span data-i18n="settings.compactIndex">فهرست فشرده جلسات</span><input type="checkbox" data-setting="compactIndex"></label>
+        <label class="setting-row"><span data-i18n="settings.stickyLessonBar">نوار ابزار چسبان جلسه</span><input type="checkbox" data-setting="stickyLessonBar"></label>
+        <label class="setting-row"><span data-i18n="settings.commandPalette">فرمان سریع</span><input type="checkbox" data-setting="commandPalette"></label>
+        <label class="setting-row"><span data-i18n="settings.studyTracking">ثبت محلی زمان مطالعه</span><input type="checkbox" data-setting="studyTracking"></label>
+      </div>
+      <div class="card field-grid">
+        <label class="stack"><span data-i18n="settings.theme">پوسته رابط افزونه</span>
+          <select data-setting="theme">
+            <option value="auto" data-i18n="common.auto">خودکار</option>
+            <option value="light" data-i18n="common.light">روشن</option>
+            <option value="dark" data-i18n="common.dark">تیره</option>
+          </select>
+        </label>
+      </div>
+      <div class="shortcuts card">
+        <strong data-i18n="shortcuts.title">میانبرهای صفحه‌کلید</strong>
+        <div><span><kbd>N</kbd> ثبت سریع</span><span><kbd>Shift+N</kbd> <span data-i18n="shortcuts.notes">باز کردن یادداشت‌ها</span></span></div>
+        <div><span><kbd>Q</kbd> ثبت سؤال</span><span><kbd>Ctrl/⌘+K</kbd> فرمان سریع</span></div>
+        <div><span><kbd>J</kbd>/<kbd>L</kbd> <span data-i18n="shortcuts.skip">۱۰ ثانیه عقب/جلو</span></span><span><kbd>F</kbd> <span data-i18n="shortcuts.fullscreen">تمام‌صفحه</span></span></div>
+        <div><span><kbd>[</kbd>/<kbd>]</kbd> <span data-i18n="shortcuts.speed">تغییر سرعت</span></span><span><kbd>S</kbd> <span data-i18n="shortcuts.screenshot">ذخیره فریم ویدیو</span></span></div>
+        <div><span><kbd>,</kbd>/<kbd>.</kbd> <span data-i18n="shortcuts.frame">فریم قبلی / بعدی</span></span></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="notes">
+      <div class="card settings-list">
+        <label class="setting-row"><span data-i18n="settings.notesEnabled">فضای شناور یادداشت و دانش</span><input type="checkbox" data-setting="notesEnabled"></label>
+        <label class="setting-row"><span data-i18n="settings.reopenNotes">باز کردن دوباره یادداشت بعد از جابه‌جایی</span><input type="checkbox" data-setting="reopenNotes"></label>
+        <label class="setting-row"><span data-i18n="settings.pauseWhileNoting">توقف ویدیو هنگام باز شدن یادداشت</span><input type="checkbox" data-setting="pauseWhileNoting"></label>
+        <label class="setting-row"><span data-i18n="settings.quickCapture">پنجره ثبت سریع</span><input type="checkbox" data-setting="quickCapture"></label>
+      </div>
+      <div class="card field-grid cols-2">
+        <label class="stack"><span data-i18n="settings.defaultNoteView">نمای پیش‌فرض یادداشت</span>
+          <select data-setting="defaultNoteView">
+            <option value="edit" data-i18n="settings.edit">ویرایش</option>
+            <option value="split" data-i18n="settings.split">دو بخشی</option>
+            <option value="preview" data-i18n="settings.preview">پیش‌نمایش</option>
+          </select>
+        </label>
+        <label class="stack"><span data-i18n="settings.noteDockSide">اتصال پنل یادداشت به</span>
+          <select data-setting="dockSide">
+            <option value="right" data-i18n="common.right">راست</option>
+            <option value="left" data-i18n="common.left">چپ</option>
+          </select>
+        </label>
+        <label class="stack"><span data-i18n="settings.noteFontSize">اندازه فونت ویرایشگر</span>
+          <select data-setting="noteFontSize">
+            <option value="small" data-i18n="settings.small">کوچک</option>
+            <option value="medium" data-i18n="settings.medium">متوسط</option>
+            <option value="large" data-i18n="settings.large">بزرگ</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="player">
+      <div class="card settings-list">
+        <label class="setting-row"><span data-i18n="settings.videoEnabled">ابزارهای حرفه‌ای ویدیو</span><input type="checkbox" data-setting="videoEnabled"></label>
+        <label class="setting-row"><span data-i18n="settings.restoreVideo">ادامه ویدیو از زمان قبلی</span><input type="checkbox" data-setting="restoreVideo"></label>
+        <label class="setting-row"><span data-i18n="settings.prefetchNext">پیش‌بارگذاری جلسه بعدی</span><input type="checkbox" data-setting="prefetchNext"></label>
+        <label class="setting-row"><span data-i18n="settings.rememberSpeed">به‌خاطر سپردن سرعت پخش</span><input type="checkbox" data-setting="rememberSpeed"></label>
+        <label class="setting-row"><span data-i18n="settings.showBookmarks">نشانک‌های زمانی ویدیو</span><input type="checkbox" data-setting="showBookmarks"></label>
+        <label class="setting-row"><span data-i18n="settings.watchMode">حالت تماشای شبیه یوتیوب</span><input type="checkbox" data-setting="watchMode"></label>
+        <label class="setting-row"><span data-i18n="settings.playlistSidebar">نوار کناری فهرست جلسات</span><input type="checkbox" data-setting="playlistSidebar"></label>
+        <label class="setting-row"><span data-i18n="settings.autoplayNext">باز کردن خودکار جلسه بعدی</span><input type="checkbox" data-setting="autoplayNext"></label>
+        <label class="setting-row"><span data-i18n="settings.doubleClickSeek">دابل‌کلیک چپ/راست برای عقب و جلو</span><input type="checkbox" data-setting="doubleClickSeek"></label>
+        <label class="setting-row"><span data-i18n="settings.singleClickPlay">پخش / توقف با یک کلیک روی ویدیو</span><input type="checkbox" data-setting="singleClickPlay"></label>
+        <label class="setting-row"><span data-i18n="settings.autoHideControls">مخفی شدن خودکار کنترل‌ها هنگام پخش</span><input type="checkbox" data-setting="autoHideControls"></label>
+        <label class="setting-row"><span data-i18n="settings.hoverTimePreview">نمایش زمان هنگام حرکت روی تایم‌لاین</span><input type="checkbox" data-setting="hoverTimePreview"></label>
+        <label class="setting-row"><span data-i18n="settings.pauseOnHidden">توقف خودکار هنگام خروج از تب</span><input type="checkbox" data-setting="pauseOnHidden"></label>
+        <label class="setting-row"><span data-i18n="settings.transcriptPanel">تب متن/زیرنویس در کنار ویدیو</span><input type="checkbox" data-setting="transcriptPanel"></label>
+        <label class="setting-row"><span data-i18n="settings.showFinishTime">نمایش زمان باقی‌مانده و پایان تقریبی</span><input type="checkbox" data-setting="showFinishTime"></label>
+        <label class="setting-row"><span data-i18n="settings.holdToSpeed">نگه داشتن روی ویدیو برای افزایش موقت سرعت</span><input type="checkbox" data-setting="holdToSpeed"></label>
+        <label class="setting-row"><span data-i18n="settings.repeatLesson">تکرار جلسه پس از پایان</span><input type="checkbox" data-setting="repeatLesson"></label>
+        <label class="setting-row"><span data-i18n="settings.mediaSession">کنترل با کلیدهای رسانه‌ای سیستم</span><input type="checkbox" data-setting="mediaSession"></label>
+        <label class="setting-row"><span data-i18n="settings.currentChapterOverlay">نمایش بخش فعلی روی ویدیو</span><input type="checkbox" data-setting="currentChapterOverlay"></label>
+        <label class="setting-row"><span data-i18n="settings.sleepTimerEnabled">ابزار تایمر توقف پخش</span><input type="checkbox" data-setting="sleepTimerEnabled"></label>
+        <label class="setting-row"><span data-i18n="settings.ambientPlayer">درخشش ملایم اطراف پخش‌کننده</span><input type="checkbox" data-setting="ambientPlayer"></label>
+        <label class="setting-row"><span data-i18n="settings.screenshotEnabled">گرفتن تصویر از فریم ویدیو</span><input type="checkbox" data-setting="screenshotEnabled"></label>
+        <label class="setting-row"><span data-i18n="settings.frameStepEnabled">کنترل فریم‌به‌فریم</span><input type="checkbox" data-setting="frameStepEnabled"></label>
+        <label class="setting-row"><span data-i18n="settings.timelineAnnotations">نشانگر یادداشت روی تایم‌لاین</span><input type="checkbox" data-setting="timelineAnnotations"></label>
+        <label class="setting-row"><span data-i18n="settings.chapterTools">فصل‌بندی ویدیو</span><input type="checkbox" data-setting="chapterTools"></label>
+        <label class="setting-row"><span data-i18n="settings.endLessonReview">مرور پایان جلسه</span><input type="checkbox" data-setting="endLessonReview"></label>
+        <label class="setting-row"><span data-i18n="settings.compactPlayer">پخش‌کننده فشرده مخصوص یادگیری</span><input type="checkbox" data-setting="compactPlayer"></label>
+      </div>
+      <div class="card field-grid">
+        <label class="stack"><span data-i18n="settings.skipSeconds">مقدار پرش با J / L و دابل‌کلیک</span>
+          <select data-setting="skipSeconds">
+            <option value="5">5s</option>
+            <option value="10">10s</option>
+            <option value="15">15s</option>
+            <option value="30">30s</option>
+          </select>
+        </label>
+        <label class="stack"><span data-i18n="settings.speedBoostRate">سرعت موقت هنگام نگه داشتن</span>
+          <select data-setting="speedBoostRate">
+            <option value="1.5">1.5×</option>
+            <option value="1.75">1.75×</option>
+            <option value="2">2×</option>
+            <option value="2.5">2.5×</option>
+            <option value="3">3×</option>
+          </select>
+        </label>
+        <label class="stack"><span data-i18n="settings.captionSize">اندازه پیش‌فرض زیرنویس</span>
+          <select data-setting="captionSize">
+            <option value="80">80%</option>
+            <option value="100">100%</option>
+            <option value="120">120%</option>
+            <option value="140">140%</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="language">
+      <div class="card language-card">
+        <label class="stack">
+          <span data-i18n="language.title">زبان رابط افزونه</span>
+          <select id="language-select" data-setting="language"></select>
+        </label>
+        <p class="muted" data-i18n="language.defaultHelp">زبان پیش‌فرض فارسی است. انگلیسی یا هر بسته زبانی که خودتان اضافه کنید نیز قابل انتخاب است.</p>
+      </div>
+
+      <div class="card translator-card">
+        <div class="section-heading">
+          <strong data-i18n="language.addTitle">افزودن زبان دیگر با ChatGPT</strong>
+          <span class="badge">JSON</span>
+        </div>
+        <input id="language-name" class="text-input" type="text" data-i18n-placeholder="language.namePlaceholder" placeholder="نام زبان، مثلاً German یا Kurdish Sorani">
+        <button id="copy-language-prompt" class="primary-btn" type="button" data-i18n="language.copyPrompt">کپی پرامپت ترجمه</button>
+        <textarea id="language-json" class="json-input" spellcheck="false" data-i18n-placeholder="language.pasteJson" placeholder="JSON دریافتی از ChatGPT را اینجا قرار دهید"></textarea>
+        <div class="button-row">
+          <button id="save-language-pack" class="primary-btn" type="button" data-i18n="language.savePack">اعتبارسنجی و ذخیره زبان</button>
+          <button id="delete-language-pack" class="ghost-btn danger" type="button" data-i18n="language.deletePack">حذف زبان سفارشی انتخاب‌شده</button>
+        </div>
+        <div id="language-status" class="status-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="tab-panel" data-panel="data">
+      <div class="card data-card">
+        <div class="stat-row"><span data-i18n="data.noteCount">یادداشت‌های ذخیره‌شده</span><strong id="note-count">0</strong></div>
+        <button id="export-backup" class="primary-btn" type="button" data-i18n="data.exportBackup">خروجی پشتیبان کامل</button>
+        <button id="export-all-md" class="ghost-btn" type="button" data-i18n="data.exportAllMd">خروجی همه یادداشت‌ها به Markdown</button>
+        <button id="reset-ui" class="ghost-btn" type="button" data-i18n="data.resetUi">بازنشانی موقعیت رابط افزونه</button>
+      </div>
+    </section>
+
+    <footer data-i18n="app.localOnly">یادداشت‌ها فقط در مرورگر شما می‌مانند مگر اینکه آن‌ها را خروجی بگیرید.</footer>
+  </main>
+  <script src="../shared/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

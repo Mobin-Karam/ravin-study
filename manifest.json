@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Ravin Study Companion",
+  "version": "8.0.0",
+  "description": "A learner-first Ravin Academy workspace with a no-scroll light course UI, YouTube-style player, anchored tabbed player settings, modern end-of-lesson Up Next flow, seek gestures, transcript, chapters, Markdown/Obsidian notes, flashcards, Persian/English RTL/LTR, and custom language packs.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://training.ravinacademy.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://training.ravinacademy.com/*"
+      ],
+      "js": [
+        "shared/i18n.js",
+        "content/markdown.js",
+        "content/main.js"
+      ],
+      "css": [
+        "content/styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Ravin Study Companion",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ravin-study-companion@local.study",
+      "strict_min_version": "121.0"
+    }
+  }
+}
